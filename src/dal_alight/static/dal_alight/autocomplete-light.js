@@ -261,7 +261,14 @@ class AutocompleteLight extends HTMLElement {
           while (tmp.firstChild) this.box.appendChild(tmp.firstChild)
           this.bindBox()
         })
-        xhr.open('GET', this.getAttribute('url') + '?q=' + this.input.value + '&page=' + page)
+
+        // Append forward argument
+        var autocompleteSelectEl = this.input.closest('autocomplete-select')
+        var forwardVal = window.AutocompleteLightBuildForward(autocompleteSelectEl)
+        var forwardArg = '';
+        if (forwardVal) forwardArg = '&forward=' + encodeURIComponent(forwardVal)
+
+        xhr.open('GET', this.getAttribute('url') + '?q=' + this.input.value + '&page=' + page + forwardArg)
         xhr.send()
       })
       nextPageEl.setAttribute('data-bound', 'true')
